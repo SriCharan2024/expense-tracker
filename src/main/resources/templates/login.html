@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login - Sri Charan Expense Tracker</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+        }
+
+        /* TOP LOGO */
+        .logo-area {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 15px;
+            box-shadow: 0 10px 30px rgba(167,139,250,0.4);
+        }
+        .logo-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+        }
+        .logo-sub {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* CARD */
+        .login-card {
+            background: rgba(255,255,255,0.07);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+        }
+
+        /* FORM */
+        .form-label {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .form-control {
+            background: rgba(255,255,255,0.08) !important;
+            border: 1px solid rgba(255,255,255,0.15) !important;
+            color: #fff !important;
+            border-radius: 12px !important;
+            padding: 13px 16px !important;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        .form-control:focus {
+            border-color: #a78bfa !important;
+            box-shadow: 0 0 0 3px rgba(167,139,250,0.2) !important;
+            background: rgba(255,255,255,0.12) !important;
+        }
+        .form-control::placeholder { color: rgba(255,255,255,0.3) !important; }
+
+        /* BUTTON */
+        .btn-login {
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            width: 100%;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(167,139,250,0.4);
+            color: #fff;
+        }
+
+        /* ALERTS */
+        .alert-custom-error {
+            background: rgba(239,68,68,0.15);
+            border: 1px solid rgba(239,68,68,0.3);
+            border-radius: 12px;
+            color: #fca5a5;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .alert-custom-success {
+            background: rgba(34,197,94,0.15);
+            border: 1px solid rgba(34,197,94,0.3);
+            border-radius: 12px;
+            color: #86efac;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* HINT */
+        .hint-box {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .hint-box p {
+            color: rgba(255,255,255,0.4);
+            font-size: 0.8rem;
+            margin: 0;
+        }
+        .hint-box strong { color: #a78bfa; }
+
+        /* FOOTER */
+        .login-footer {
+            text-align: center;
+            margin-top: 25px;
+            color: rgba(255,255,255,0.3);
+            font-size: 0.8rem;
+        }
+        .login-footer strong { color: #a78bfa; }
+    </style>
+</head>
+<body>
+
+<div class="login-wrapper">
+
+    <!-- LOGO -->
+    <div class="logo-area">
+        <div class="logo-icon">💰</div>
+        <div class="logo-title">Sri Charan's</div>
+        <div class="logo-sub">Expense Tracker 2026</div>
+    </div>
+
+    <!-- CARD -->
+    <div class="login-card">
+
+        <!-- ERROR -->
+        <div th:if="${param.error}" class="alert-custom-error">
+            ❌ Invalid username or password! Please try again.
+        </div>
+
+        <!-- LOGOUT SUCCESS -->
+        <div th:if="${param.logout}" class="alert-custom-success">
+            ✅ You have been logged out successfully!
+        </div>
+
+        <!-- FORM -->
+        <form th:action="@{/login}" method="post">
+            <div class="mb-4">
+                <label class="form-label">👤 Username</label>
+                <input type="text" name="username" class="form-control" placeholder="Enter your username" required/>
+            </div>
+            <div class="mb-2">
+                <label class="form-label">🔒 Password</label>
+                <input type="password" name="password" class="form-control" placeholder="Enter your password" required/>
+            </div>
+            <button type="submit" class="btn-login">🔐 Login</button>
+        </form>
+
+        <!-- HINT -->
+        <div class="hint-box">
+            <p>Username: <strong>sricharan</strong> &nbsp;|&nbsp; Password: <strong>sricharan123</strong></p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="login-footer">
+        Developed with ❤️ by <strong>Sri Charan</strong>
+    </div>
+
+</div>
+
+</body>
+</html>
