@@ -43,7 +43,7 @@ public class SecurityConfig {
                 .permitAll()
             )
             .logout(logout -> logout
-                .logoutSuccessUrl("/landing")
+                .logoutSuccessUrl("/login?logout")
                 .permitAll()
             );
         return http.build();
