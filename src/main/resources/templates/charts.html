@@ -7,21 +7,13 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); min-height: 100vh; font-family: 'Segoe UI', sans-serif; color: #fff; }
-
-        /* NAVBAR */
         .navbar-custom { background: rgba(255,255,255,0.05); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.1); padding: 15px 0; position: sticky; top: 0; z-index: 1000; }
         .navbar-brand-text { font-size: 1.3rem; font-weight: 800; color: #a78bfa; }
         .nav-btn { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff !important; border-radius: 25px; padding: 6px 16px; margin: 0 3px; transition: all 0.3s; font-size: 0.85rem; text-decoration: none; display: inline-block; }
         .nav-btn:hover { background: linear-gradient(135deg, #a78bfa, #60a5fa); border-color: transparent; transform: translateY(-2px); }
-
-        /* GLASS CARDS */
         .glass-card { background: rgba(255,255,255,0.07); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 25px; margin-bottom: 25px; transition: all 0.3s; }
         .glass-card:hover { border-color: rgba(167,139,250,0.3); box-shadow: 0 15px 35px rgba(0,0,0,0.3); }
-
-        /* SECTION TITLE */
         .section-title { font-size: 0.9rem; font-weight: 700; color: #a78bfa; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; }
-
-        /* STAT CARDS */
         .stat-card { border-radius: 20px; padding: 20px 25px; color: white; transition: all 0.3s; }
         .stat-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
         .stat-card-1 { background: linear-gradient(135deg, #667eea, #764ba2); }
@@ -29,8 +21,6 @@
         .stat-card-3 { background: linear-gradient(135deg, #4facfe, #00f2fe); }
         .stat-label { font-size: 0.8rem; opacity: 0.8; text-transform: uppercase; letter-spacing: 1px; }
         .stat-value { font-size: 1.6rem; font-weight: 800; margin-top: 5px; }
-
-        /* FOOTER */
         .footer-custom { background: rgba(0,0,0,0.3); border-top: 1px solid rgba(255,255,255,0.05); padding: 20px; text-align: center; color: rgba(255,255,255,0.4); font-size: 0.85rem; margin-top: 20px; }
         .footer-custom strong { color: #a78bfa; }
     </style>
@@ -42,7 +32,7 @@
     <div class="container d-flex justify-content-between align-items-center">
         <div class="navbar-brand-text">📊 Expense Charts</div>
         <div>
-            <a href="/" class="nav-btn">🏠 Home</a>
+            <a href="/home" class="nav-btn">🏠 Home</a>
             <a href="/charts" class="nav-btn">📊 Charts</a>
             <a href="/reports" class="nav-btn">📑 Reports</a>
             <form th:action="@{/logout}" method="post" class="d-inline">
@@ -78,14 +68,12 @@
     </div>
 
     <div class="row">
-        <!-- PIE CHART -->
         <div class="col-md-6 mb-4">
             <div class="glass-card">
                 <div class="section-title">🥧 Spending by Category</div>
                 <canvas id="pieChart"></canvas>
             </div>
         </div>
-        <!-- BAR CHART -->
         <div class="col-md-6 mb-4">
             <div class="glass-card">
                 <div class="section-title">📊 Amount by Category</div>
@@ -94,7 +82,6 @@
         </div>
     </div>
 
-    <!-- LINE CHART -->
     <div class="glass-card">
         <div class="section-title">📈 Spending Over Time</div>
         <canvas id="lineChart" height="80"></canvas>
@@ -102,32 +89,25 @@
 
 </div>
 
-<!-- FOOTER -->
 <div class="footer-custom">
     <p>Developed with ❤️ by <strong>Sri Charan</strong> | Expense Tracker 2026</p>
 </div>
 
 <script th:inline="javascript">
     const expenses = /*[[${expenses}]]*/ [];
-
-    // Category totals
     const categoryTotals = {};
     expenses.forEach(e => {
         const cat = e.category || 'Other';
         categoryTotals[cat] = (categoryTotals[cat] || 0) + (e.amount || 0);
     });
-
     const labels = Object.keys(categoryTotals);
     const data = Object.values(categoryTotals);
     const colors = ['#a78bfa','#60a5fa','#f7971e','#ff6b6b','#43e97b','#4facfe'];
-
-    // Update stat cards
     const total = data.reduce((a, b) => a + b, 0);
     document.getElementById('totalAmount').textContent = '₹ ' + total.toFixed(2);
     document.getElementById('totalRecords').textContent = expenses.length;
     document.getElementById('totalCategories').textContent = labels.length;
 
-    // PIE CHART
     new Chart(document.getElementById('pieChart'), {
         type: 'doughnut',
         data: { labels, datasets: [{ data, backgroundColor: colors, borderWidth: 0 }] },
@@ -141,36 +121,21 @@
         }
     });
 
-    // BAR CHART
     new Chart(document.getElementById('barChart'), {
         type: 'bar',
         data: {
             labels,
-            datasets: [{
-                label: 'Amount (₹)',
-                data,
-                backgroundColor: colors,
-                borderRadius: 10,
-                borderSkipped: false
-            }]
+            datasets: [{ label: 'Amount (₹)', data, backgroundColor: colors, borderRadius: 10, borderSkipped: false }]
         },
         options: {
             plugins: { legend: { display: false } },
             scales: {
-                y: {
-                    beginAtZero: true,
-                    grid: { color: 'rgba(255,255,255,0.05)' },
-                    ticks: { color: 'rgba(255,255,255,0.6)' }
-                },
-                x: {
-                    grid: { display: false },
-                    ticks: { color: 'rgba(255,255,255,0.6)' }
-                }
+                y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: 'rgba(255,255,255,0.6)' } },
+                x: { grid: { display: false }, ticks: { color: 'rgba(255,255,255,0.6)' } }
             }
         }
     });
 
-    // LINE CHART - spending over time
     const dateTotals = {};
     expenses.forEach(e => {
         const date = e.date || 'Unknown';
@@ -198,15 +163,8 @@
         options: {
             plugins: { legend: { labels: { color: 'rgba(255,255,255,0.7)' } } },
             scales: {
-                y: {
-                    beginAtZero: true,
-                    grid: { color: 'rgba(255,255,255,0.05)' },
-                    ticks: { color: 'rgba(255,255,255,0.6)' }
-                },
-                x: {
-                    grid: { display: false },
-                    ticks: { color: 'rgba(255,255,255,0.6)' }
-                }
+                y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: 'rgba(255,255,255,0.6)' } },
+                x: { grid: { display: false }, ticks: { color: 'rgba(255,255,255,0.6)' } }
             }
         }
     });

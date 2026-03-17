@@ -14,12 +14,8 @@
         .nav-btn:hover { background: linear-gradient(135deg, #a78bfa, #60a5fa); border-color: transparent; transform: translateY(-2px); }
         .nav-btn-danger { background: rgba(239,68,68,0.2); border-color: rgba(239,68,68,0.4); }
         .nav-btn-danger:hover { background: #ef4444 !important; }
-
-        /* GLASS CARDS */
         .glass-card { background: rgba(255,255,255,0.07); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 25px; margin-bottom: 25px; transition: all 0.3s; }
         .glass-card:hover { border-color: rgba(167,139,250,0.3); box-shadow: 0 15px 35px rgba(0,0,0,0.3); }
-
-        /* STAT CARDS */
         .stat-card { border-radius: 20px; padding: 25px; color: white; transition: all 0.3s; }
         .stat-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
         .stat-card-1 { background: linear-gradient(135deg, #667eea, #764ba2); }
@@ -27,18 +23,12 @@
         .stat-card-3 { background: linear-gradient(135deg, #4facfe, #00f2fe); }
         .stat-label { font-size: 0.8rem; opacity: 0.8; text-transform: uppercase; letter-spacing: 1px; }
         .stat-value { font-size: 1.8rem; font-weight: 800; margin-top: 5px; }
-
-        /* SECTION TITLE */
         .section-title { font-size: 0.9rem; font-weight: 700; color: #a78bfa; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; }
-
-        /* FORM */
         .form-control, .form-select { background: rgba(255,255,255,0.08) !important; border: 1px solid rgba(255,255,255,0.15) !important; color: #fff !important; border-radius: 12px !important; padding: 12px 15px !important; }
         .form-control:focus, .form-select:focus { border-color: #a78bfa !important; box-shadow: 0 0 0 3px rgba(167,139,250,0.2) !important; background: rgba(255,255,255,0.12) !important; }
         .form-control::placeholder { color: rgba(255,255,255,0.4) !important; }
         .form-select option { background: #302b63; color: #fff; }
         .form-label { color: rgba(255,255,255,0.6); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; display: block; }
-
-        /* BUTTONS */
         .btn-save { background: linear-gradient(135deg, #a78bfa, #60a5fa); border: none; border-radius: 12px; padding: 12px; font-weight: 700; color: #fff; width: 100%; transition: all 0.3s; }
         .btn-save:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(167,139,250,0.4); color: #fff; }
         .btn-filter { background: linear-gradient(135deg, #43e97b, #38f9d7); border: none; border-radius: 12px; padding: 12px; font-weight: 700; color: #1a1a2e; width: 100%; transition: all 0.3s; }
@@ -49,8 +39,6 @@
         .btn-edit-c:hover { transform: translateY(-1px); box-shadow: 0 5px 15px rgba(247,151,30,0.4); }
         .btn-del-c { background: linear-gradient(135deg, #ff416c, #ff4b2b); border: none; border-radius: 8px; padding: 5px 12px; font-weight: 600; color: #fff; font-size: 0.8rem; transition: all 0.3s; }
         .btn-del-c:hover { transform: translateY(-1px); box-shadow: 0 5px 15px rgba(255,65,108,0.4); }
-
-        /* TABLE */
         .expense-table { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
         .expense-table thead th { color: rgba(255,255,255,0.5); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; padding: 10px 15px; border: none; font-weight: 600; }
         .expense-table tbody tr { background: rgba(255,255,255,0.05); transition: all 0.3s; }
@@ -58,8 +46,6 @@
         .expense-table tbody td { padding: 14px 15px; border: none; vertical-align: middle; }
         .expense-table tbody td:first-child { border-radius: 12px 0 0 12px; }
         .expense-table tbody td:last-child { border-radius: 0 12px 12px 0; }
-
-        /* BADGES */
         .cat-badge { border-radius: 20px; padding: 4px 12px; font-size: 0.78rem; font-weight: 600; }
         .badge-Food { background: rgba(67,233,123,0.2); color: #43e97b; border: 1px solid rgba(67,233,123,0.3); }
         .badge-Transport { background: rgba(96,165,250,0.2); color: #60a5fa; border: 1px solid rgba(96,165,250,0.3); }
@@ -67,8 +53,6 @@
         .badge-Bills { background: rgba(251,191,36,0.2); color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
         .badge-Education { background: rgba(167,139,250,0.2); color: #a78bfa; border: 1px solid rgba(167,139,250,0.3); }
         .badge-Other { background: rgba(156,163,175,0.2); color: #9ca3af; border: 1px solid rgba(156,163,175,0.3); }
-
-        /* FOOTER */
         .footer-custom { background: rgba(0,0,0,0.3); border-top: 1px solid rgba(255,255,255,0.05); padding: 20px; text-align: center; color: rgba(255,255,255,0.4); font-size: 0.85rem; margin-top: 20px; }
         .footer-custom strong { color: #a78bfa; }
     </style>
@@ -80,7 +64,7 @@
     <div class="container d-flex justify-content-between align-items-center">
         <div class="navbar-brand-text">💰 Sri Charan's Expense Tracker</div>
         <div>
-            <a href="/" class="nav-btn">🏠 Home</a>
+            <a href="/home" class="nav-btn">🏠 Home</a>
             <a href="/charts" class="nav-btn">📊 Charts</a>
             <a href="/reports" class="nav-btn">📑 Reports</a>
             <form th:action="@{/logout}" method="post" class="d-inline">
@@ -173,7 +157,7 @@
                     <button type="submit" class="btn-filter">🔍 Filter</button>
                 </div>
                 <div class="col-md-2">
-                    <a href="/" class="btn-clear text-decoration-none text-center d-block">✖ Clear</a>
+                    <a href="/home" class="btn-clear text-decoration-none text-center d-block">✖ Clear</a>
                 </div>
             </div>
         </form>

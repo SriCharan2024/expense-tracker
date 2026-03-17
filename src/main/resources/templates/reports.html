@@ -6,18 +6,12 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); min-height: 100vh; font-family: 'Segoe UI', sans-serif; color: #fff; }
-
-        /* NAVBAR */
         .navbar-custom { background: rgba(255,255,255,0.05); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.1); padding: 15px 0; position: sticky; top: 0; z-index: 1000; }
         .navbar-brand-text { font-size: 1.3rem; font-weight: 800; color: #a78bfa; }
         .nav-btn { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff !important; border-radius: 25px; padding: 6px 16px; margin: 0 3px; transition: all 0.3s; font-size: 0.85rem; text-decoration: none; display: inline-block; }
         .nav-btn:hover { background: linear-gradient(135deg, #a78bfa, #60a5fa); border-color: transparent; transform: translateY(-2px); }
-
-        /* GLASS CARDS */
         .glass-card { background: rgba(255,255,255,0.07); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 25px; margin-bottom: 25px; transition: all 0.3s; }
         .glass-card:hover { border-color: rgba(167,139,250,0.3); box-shadow: 0 15px 35px rgba(0,0,0,0.3); }
-
-        /* STAT CARDS */
         .stat-card { border-radius: 20px; padding: 25px; color: white; transition: all 0.3s; }
         .stat-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
         .stat-card-1 { background: linear-gradient(135deg, #667eea, #764ba2); }
@@ -25,11 +19,7 @@
         .stat-card-3 { background: linear-gradient(135deg, #4facfe, #00f2fe); }
         .stat-label { font-size: 0.8rem; opacity: 0.8; text-transform: uppercase; letter-spacing: 1px; }
         .stat-value { font-size: 1.8rem; font-weight: 800; margin-top: 5px; }
-
-        /* SECTION TITLE */
         .section-title { font-size: 0.9rem; font-weight: 700; color: #a78bfa; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; }
-
-        /* TABLE */
         .report-table { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
         .report-table thead th { color: rgba(255,255,255,0.5); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; padding: 10px 15px; border: none; font-weight: 600; }
         .report-table tbody tr { background: rgba(255,255,255,0.05); transition: all 0.3s; }
@@ -37,8 +27,6 @@
         .report-table tbody td { padding: 14px 15px; border: none; vertical-align: middle; color: #fff; }
         .report-table tbody td:first-child { border-radius: 12px 0 0 12px; }
         .report-table tbody td:last-child { border-radius: 0 12px 12px 0; }
-
-        /* BADGES */
         .cat-badge { border-radius: 20px; padding: 4px 12px; font-size: 0.78rem; font-weight: 600; }
         .badge-Food { background: rgba(67,233,123,0.2); color: #43e97b; border: 1px solid rgba(67,233,123,0.3); }
         .badge-Transport { background: rgba(96,165,250,0.2); color: #60a5fa; border: 1px solid rgba(96,165,250,0.3); }
@@ -46,12 +34,8 @@
         .badge-Bills { background: rgba(251,191,36,0.2); color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
         .badge-Education { background: rgba(167,139,250,0.2); color: #a78bfa; border: 1px solid rgba(167,139,250,0.3); }
         .badge-Other { background: rgba(156,163,175,0.2); color: #9ca3af; border: 1px solid rgba(156,163,175,0.3); }
-
-        /* AMOUNT */
         .amount-text { color: #43e97b; font-weight: 700; font-size: 1rem; }
         .month-badge { background: rgba(167,139,250,0.2); color: #a78bfa; border: 1px solid rgba(167,139,250,0.3); border-radius: 20px; padding: 4px 12px; font-size: 0.78rem; font-weight: 600; }
-
-        /* FOOTER */
         .footer-custom { background: rgba(0,0,0,0.3); border-top: 1px solid rgba(255,255,255,0.05); padding: 20px; text-align: center; color: rgba(255,255,255,0.4); font-size: 0.85rem; margin-top: 20px; }
         .footer-custom strong { color: #a78bfa; }
     </style>
@@ -63,7 +47,7 @@
     <div class="container d-flex justify-content-between align-items-center">
         <div class="navbar-brand-text">📑 Expense Reports</div>
         <div>
-            <a href="/" class="nav-btn">🏠 Home</a>
+            <a href="/home" class="nav-btn">🏠 Home</a>
             <a href="/charts" class="nav-btn">📊 Charts</a>
             <a href="/reports" class="nav-btn">📑 Reports</a>
             <form th:action="@{/logout}" method="post" class="d-inline">
@@ -151,7 +135,6 @@
 
 </div>
 
-<!-- FOOTER -->
 <div class="footer-custom">
     <p>Developed with ❤️ by <strong>Sri Charan</strong> | Expense Tracker 2026</p>
 </div>

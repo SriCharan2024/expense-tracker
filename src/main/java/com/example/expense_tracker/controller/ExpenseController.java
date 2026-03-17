@@ -13,7 +13,7 @@ public class ExpenseController {
     @Autowired
     private ExpenseService service;
 
-    @GetMapping("/")
+    @GetMapping("/home")
     public String home(Model model) {
         List<Expense> expenses = service.getAllExpenses();
         double total = expenses.stream()
@@ -27,13 +27,13 @@ public class ExpenseController {
     @PostMapping("/save")
     public String save(@ModelAttribute Expense expense) {
         service.saveExpense(expense);
-        return "redirect:/";
+        return "redirect:/home";
     }
 
     @GetMapping("/delete/{id}")
     public String delete(@PathVariable Long id) {
         service.deleteExpense(id);
-        return "redirect:/";
+        return "redirect:/home";
     }
 
     @GetMapping("/edit/{id}")
@@ -75,13 +75,11 @@ public class ExpenseController {
     public String reports(Model model) {
         List<Expense> expenses = service.getAllExpenses();
 
-        // Total
         double total = expenses.stream()
             .mapToDouble(e -> e.getAmount() != null ? e.getAmount() : 0).sum();
         double highest = expenses.stream()
             .mapToDouble(e -> e.getAmount() != null ? e.getAmount() : 0).max().orElse(0);
 
-        // Category Report
         Map<String, Double> categoryReport = new LinkedHashMap<>();
         Map<String, Long> categoryCount = new LinkedHashMap<>();
         expenses.stream()
@@ -91,7 +89,6 @@ public class ExpenseController {
                 categoryCount.put(cat, (long) list.size());
             });
 
-        // Monthly Report
         Map<String, Double> monthlyReport = new LinkedHashMap<>();
         Map<String, Long> monthlyCount = new LinkedHashMap<>();
         expenses.stream()
